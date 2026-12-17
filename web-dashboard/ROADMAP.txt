@@ -1,0 +1,225 @@
+Jak to řešit bez toho, aby to byl „přímý Instagram import“ na produkci
+To je správné místo pro řešení a ne pro hned fix. Já bych to viděl takto:
+
+1. Nepřijímáme raw Instagram export jako první krok
+Nejde to dělat “přes zip a vše hned do DB”. To je z hlediska privacy a robustnosti špatný design.
+
+Lepší cesta je:
+
+uživatel si stáhne svůj export z Instagramu
+v aplikaci mu ten export nejdřív ukážeme
+uživatel musí explicitně potvrdit, že to je jeho data a že je chce použít
+aplikace zvládne jen konkrétní formáty, které opravdu umíme parsovat
+Takže to není “import cokoliv z Instagrama”; je to “import pouze těch dat, která uživatel sám poskytne a potvrdit”.
+
+2. Rozlišit 3 vrstvy dat
+Pro tohle by bylo dobré mít tři úrovně:
+
+vstupní data
+raw JSON export od uživatele
+normalizovaný import
+zpracovaný formát, který aplikace ví jak číst
+app data
+vlastní databázové záznamy, které už dashboard používá
+To je důležité, protože Instagram exporty se mění, jsou nejednotné a obsahují hodně metadata, které nebudeme používat.
+
+3. Vstupní import by měl být maximálně konzervativní
+Uživatel uploadne soubor. Co aplikace dělá:
+
+zkontroluje, jestli to je JSON
+zkontroluje, že obsahuje očekávané klíče
+vytáhne jen relevantní části:
+text postu
+čas
+typ média
+případné topic texty / caption
+zbytek ignoruje
+Aplikace by měla:
+
+nepřevádět cokoliv do kategorii, pokud není dostatečně jistá
+neukládat zbytečná data
+neukládat osobní údaje mimo to, co je nutné pro dashboard
+4. Téma je klíčový bod
+Tohle je důležité:
+
+neimportujeme “všechny údaje”
+importujeme jen data, která přispívají k přehledu témat
+z textu se odvozují kategorie
+z každého záznamu se vytvoří pouze minimum, co dashboard používá
+Takže v praxi:
+
+post text
+created_at
+media_type
+inferred topic / categories
+To je dost.
+
+5. Co s “Instagram raw daty”?
+Instagram export může mít struktury jako:
+
+data > user > edge_owner_to_timeline_media > edges > node
+nebo jiné nested objekty
+nebo exporty „media“, „posts“, „stories“, apod.
+To je důvod, proč je dobré mít parser:
+
+recursive walk přes JSON
+hledání objektů, které obsahují:
+text
+creation_timestamp / taken_at_timestamp
+media_type
+shortcode / id
+pak se z takových objektů vytvoří standardizovaný záznam
+Tady bych nechal důraz na “opatrnost”: nehledej všechno, jen to, co opravdu potřebujeme.
+
+6. Co je pro náš prototyp správná implementace
+Pro tento projekt je nejrozumnější:
+
+mít endpoint pro upload JSON
+mít “validation step”
+vytvořit “normalized records”
+uložit jen ty záznamy, které splnily kontrakt
+sloučit s tématickou inferencí
+Není potřeba řešit hned plný Instagram export parser pro všechny možné formáty.
+
+Důležité je:
+
+“safe by default”
+“minimum necessary data”
+“explicit consent”
+“only user-provided content”
+7. Jak by to bylo v našem projektu
+Představa by byla:
+
+frontend: uživatel nahraje JSON
+backend:
+přijme soubor
+validuje
+parsuje relevantní pole
+normalizuje do common schema
+přiřadí kategorie / topics
+uloží do SQLite
+dashboard to potom čte z již normalizovaných dat
+To je přesně to, co máme teď v podobě import pipeline.
+
+8. Největší princip
+Nejde o “Importovat Instagram jako celek”.
+Jde o:
+
+“Uživatel má přístup ke svým datům”
+“Uživatel je explicitně souhlasí”
+“Aplikace z nich vytváří jen bezpečný, minimalní přehled”
+To je hlavní myšlenka.
+
+
+========================================
+ROADMAP K CELKOVÉMU HOTOVÉMU PROJEKTU
+========================================
+
+CÍL:
+MindScope má být lokální appka pro sebereflexi, která pomáhá člověku rozpoznat, jaká témata ho zaujímají, jak se mění v čase a jaké důležité myšlenky / vzorce se v jeho digitálním chování opakují.
+
+Není to nástroj pro analýzu obsahu pro marketing ani sociální analýzu. Je to osobní reflexní nástroj.
+
+
+PHASE 1 – STABILNÍ LOKÁLNÍ PROTOTYP
+- dokončit základní dashboard
+- správně fungovat s SQLite a FastAPI
+- mít funkční import demo dat a vlastní JSON import
+- ukázat témata, počet záznamů a historii importů
+- zajistit, aby aplikace byla stabilní a spolehlivá na lokálním počítači
+
+Cíl: mít funkční a čistý základ, který je snadno rozšiřitelný.
+
+Stav: Hotovo
+
+PHASE 2 – BEZPEČNÝ IMPORT VLASTNÍCH DAT
+- podpořit import pouze uživatelsky poskytnutých JSON exportů
+- přidat povinný souhlas a potvrzení uživatele
+- zaměřit se na minimum nutných dat
+- vytvořit validaci importu a hrubé zjišťování podpory formátu
+- normalizovat data do vnitřního formátu
+- vytáhnout jen relevantní položky: text, čas, ID, témata
+
+Cíl: import je bezpečný, důsledně minimalista a explicitně pod kontrolou uživatele.
+
+Stav: Hotovo
+
+PHASE 3 – TÉMATICKÁ INFERENCE A KATEGORIZACE
+- z textu odvozovat témata
+- rozpoznávat nejčastější témata v jednotlivých záznamech
+- vytvořit pravidla pro dohledávání a sjednocování témat
+- umožnit přidání manuálních úprav / přepsání kategorií
+- řešit případy, kdy je text nejasný nebo neobvyklý
+
+Cíl: dashboard ukazuje smysluplná témata místo surových textů.
+
+
+PHASE 4 – REFEKCE A ČASOVÉ TRENDRY
+- přidat trend v čase pro jednotlivá témata
+- měřit, jak se váha témat mění v posledních týdnech / měsících
+- odlišit dlouhodobé vzorce od náhlých změn
+- zobrazovat nejen „kolik“, ale i „jak se to vyvíjí“
+
+Cíl: uživatel vidí, co od něj opakovaně přitahuje pozornost a jak se to mění.
+
+
+PHASE 5 – PERSONAL INSIGHT LAYER
+- odlišit čistá data od interpretace
+- přidat jednoduché textové interpretace typu:
+  - „Toto téma se v posledních 30 dnech zvýšilo“
+  - „Tato témata se opakují“
+  - „Váš obsah se zaměřuje hlavně na …“
+- přidat upozornění / insight cards
+- odlišit “fakt” od “interpretace” pro uživatele
+
+Cíl: appka bude působit jako nástroj pro sebereflexi, ne jako jednoduchá tabulka.
+
+
+PHASE 6 – UX A DIALOG S UŽIVATELEM
+- zpřehlednit dashboard
+- zlepšit čitelnost, vyvážení a vizualizaci
+- přidat lepší empty states a chování v případě nulových dat
+- umožnit další manuální úpravy / přidání poznámek
+- přidat možnost vepsat vlastní reflexi k tématu
+
+Cíl: aplikace bude hladká, příjemná a výstižná pro každodenní použití.
+
+
+PHASE 7 – VÝBĚR KONEČNÉHO PRODUKTOVÉHO SMĚRU
+- posoudit, zda aplikace má být čistě lokální, nebo připravená pro budoucí cloud
+- rozhodnout, zda bude jen pro osobní užití, nebo pro více uživatelů
+- určit, zda se přidá export, zálohování, nebo cloudový úložný layer
+- posoudit, jak moc se má rozšířit o AI / doporučení / automatické shrnutí
+
+Cíl: projekt má jasnou vizi a ví, kterou fázi má ještě rozšířit.
+
+
+PHASE 8 – FINAL PRODUCT
+- hotové import workflow
+- hotový dashboard se sebereflexním pohledem
+- přehledy témat, trendů, historie a reflexí
+- privacy-safe workflow
+- stabilní lokální aplikace s čistým UX
+- dokumentace pro další rozvoj
+
+Cíl: hotový projekt, který lze prezentovat jako funkční proof of concept a dál rozvíjet.
+
+
+ZÁKLADNÍ PRINCIP:
+- minimalismus
+- privacy-first
+- explicit consent
+- self-reflection nad správou dat
+- bezpečný import a jednoduchá, srozumitelná analytika
+
+Toto je správná trajektorie pro vývoj. Nejdřív stabilní základ, potom bezpečný import, potom relevantní insighty, potom finální UX.
+
+
+DOPORUČENÝ DALŠÍ KROK:
+1. Rozhodnout se pro konkrétní podporovaný formát Instagram exportu
+2. Definovat vnitřní kontrakt dat pro import
+3. Vytvořit upload endpoint a validaci JSON
+4. Přidejte první normalizovaný import do SQLite
+5. Potom rozšířit dashboard o první reflexní insighty
+
+Tohle je nyní správná cesta, jak projekt dostat od prototypu k funkčnímu nástroji pro sebereflexi.

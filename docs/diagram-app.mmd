@@ -1,0 +1,13 @@
+flowchart TD
+  S["Nový Reel na obrazovce"] --> P["Potvrzení: autor + počty sdílení/uložení"]
+  P --> K{"Už zaznamenaný?"}
+  K -->|ano| R["Navázat na starý záznam<br/>(visits + 1, čas se sčítá)"]
+  K -->|ne| N["Nový záznam"]
+  N --> SC["Screenshot Reelu"]
+  R --> W
+  SC --> X{"Má popisek<br/>„Zobrazit víc“?"}
+  X -->|ne| W["Zápis do JSON"]
+  X -->|ano| O["ACTION_CLICK na „…“<br/>otevřít popis"]
+  O --> RD["Přečíst celý popis"]
+  RD --> BK["GLOBAL_ACTION_BACK<br/>zavřít popis"]
+  BK --> W

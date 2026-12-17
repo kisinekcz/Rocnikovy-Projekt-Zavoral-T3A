@@ -1,0 +1,58 @@
+{
+  "data": {
+    "user": {
+      "edge_owner_to_timeline_media": {
+        "edges": [
+          {
+            "node": {
+              "id": "abc123",
+              "media_type": "IMAGE",
+              "taken_at_timestamp": 1710000000,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Morning run by the river. A little clarity, a lot of fresh air. #wellbeing #nature"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "def456",
+              "media_type": "VIDEO",
+              "taken_at_timestamp": 1710000100,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Friends dinner and long conversations about travel, art, and life."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "ghi789",
+              "media_type": "CAROUSEL_ALBUM",
+              "taken_at_timestamp": 1710000200,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Working on a Python project and learning automation for small tasks."
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Instagram Analyzer</string>
+    <string name="accessibility_service_description">Sleduje přehrávaná videa na Instagramu a ukládá je pro analýzu témat.</string>
+    <string name="subtitle">Zaznamenává Reels, které si pustíš</string>
+    <string name="status_on">Sledování je zapnuté</string>
+    <string name="status_on_hint">Otevři Instagram a procházej Reels, zbytek se děje samo.</string>
+    <string name="status_off">Sledování je vypnuté</string>
+    <string name="status_off_hint">Zapni službu v Nastavení › Zpřístupnění.</string>
+    <string name="stat_reels">reelů</string>
+    <string name="stat_shots">screenshotů</string>
+    <string name="stat_size">dat</string>
+    <string name="step1_title">Povolit sledování</string>
+    <string name="step1_body">Otevře nastavení zpřístupnění, kde zapneš službu Instagram Analyzer.</string>
+    <string name="step1_button">Otevřít nastavení</string>
+    <string name="step2_title">Exportovat data</string>
+    <string name="step2_body">Sbalí JSON se záznamy, screenshoty a ladicí log do jednoho ZIPu.</string>
+    <string name="step2_button">Exportovat ZIP</string>
+    <string name="recent_title">Poslední reely</string>
+    <string name="recent_empty">Zatím nic. Pusť si pár Reels na Instagramu.</string>
+    <string name="clear_button">Smazat historii</string>
+    <string name="clear_confirm_title">Smazat historii?</string>
+    <string name="clear_confirm_body">Odstraní všechny záznamy, screenshoty i ladicí log z tohoto telefonu. Nejde to vrátit.</string>
+    <string name="clear_confirm_yes">Smazat</string>
+    <string name="cancel">Zrušit</string>
+    <string name="privacy_note">Všechna data zůstávají jen v tomto telefonu, dokud je sám neexportuješ.</string>
+</resources>

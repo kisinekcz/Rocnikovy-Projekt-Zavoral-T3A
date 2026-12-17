@@ -1,0 +1,12 @@
+flowchart LR
+  A["Instagram Reels<br/>na telefonu"] -->|"AccessibilityService<br/>čte text na obrazovce"| B["Aplikace<br/>InstagramAnalyzer"]
+  B -->|"screenshot Reelu<br/>(bez popisku otevřeného)"| C[("instagram_history.json<br/>+ screenshots/")]
+  C -->|"export (ZIP)"| D["Webový dashboard<br/>MindScope"]
+  D --> E["Import a slučování<br/>(bez duplicit)"]
+  E --> F[("SQLite databáze")]
+  F --> G["Témata podle pravidel"]
+  F --> H["Statistiky pozornosti"]
+  G --> I["Dashboard<br/>(grafy, přehledy)"]
+  H --> I
+  F -.->|"2. pololetí"| J["Lokální AI<br/>OCR + text + obraz"]
+  J -.-> G

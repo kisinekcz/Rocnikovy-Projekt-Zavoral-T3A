@@ -1,0 +1,20 @@
+erDiagram
+  USERS ||--o{ POSTS : "má"
+  USERS ||--o{ IMPORTS : "provedl"
+  POSTS ||--o{ POST_CATEGORIES : "má téma"
+  CATEGORIES ||--o{ POST_CATEGORIES : "patří"
+  POSTS ||--o{ INTERACTIONS : "má"
+  POSTS {
+    int id
+    string key "stabilní klíč záznamu"
+    string author
+    int watch_seconds
+    int visits
+    string hashtags
+    bool has_description
+    datetime created_at
+  }
+  POST_CATEGORIES {
+    int confidence
+    string origin "rules | ai | manual"
+  }

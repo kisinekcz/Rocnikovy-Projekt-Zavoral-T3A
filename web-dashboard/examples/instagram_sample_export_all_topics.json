@@ -1,0 +1,202 @@
+{
+  "data": {
+    "user": {
+      "edge_owner_to_timeline_media": {
+        "edges": [
+          {
+            "node": {
+              "id": "science_01",
+              "media_type": "IMAGE",
+              "taken_at_timestamp": 1793891366,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Late-night stargazing and a deep conversation about planets, galaxies, and the science of the universe."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "science_02",
+              "media_type": "VIDEO",
+              "taken_at_timestamp": 1793790566,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "A short explainer on astronomy, black holes, and how research changes the way we understand space."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "humor_01",
+              "media_type": "IMAGE",
+              "taken_at_timestamp": 1793689766,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Trying to be productive, but the joke of the day and a funny sketch win again. #humor #comedy"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "humor_02",
+              "media_type": "VIDEO",
+              "taken_at_timestamp": 1793588966,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Meme review after a long day: laughter, comfort, and a reminder that humor helps more than we think."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "psychology_01",
+              "media_type": "CAROUSEL_ALBUM",
+              "taken_at_timestamp": 1793488166,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Small habits and routines are shaping my focus, motivation, and psychological wellbeing this week."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "psychology_02",
+              "media_type": "IMAGE",
+              "taken_at_timestamp": 1793459366,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Reflection on communication, emotional habits, and how healthy relationships influence my mindset."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "lifestyle_01",
+              "media_type": "VIDEO",
+              "taken_at_timestamp": 1793358566,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "A slow morning routine with coffee, planning, and a simple lifestyle reset before the day starts."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "lifestyle_02",
+              "media_type": "IMAGE",
+              "taken_at_timestamp": 1793257766,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "School week, healthy meals, small rituals, and a calmer pace that makes everyday life feel lighter."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "technology_01",
+              "media_type": "CAROUSEL_ALBUM",
+              "taken_at_timestamp": 1793156966,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "A quick look at how tools, software, and automation shape modern work and creative routines. #technology #ai"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "technology_02",
+              "media_type": "VIDEO",
+              "taken_at_timestamp": 1793056166,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Testing new workflows, experimenting with digital tools, and thinking about the future of technology in everyday life."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "relationships_01",
+              "media_type": "IMAGE",
+              "taken_at_timestamp": 1793027366,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "Healthy communication, boundaries, and trust are the foundation of strong relationships and emotional balance."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "node": {
+              "id": "relationships_02",
+              "media_type": "VIDEO",
+              "taken_at_timestamp": 1792926566,
+              "edge_media_to_caption": {
+                "edges": [
+                  {
+                    "node": {
+                      "text": "A reminder that supportive friendships and honest conversations can change how we feel about relationships overall."
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

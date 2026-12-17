@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindScope</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/vendor/plotly.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">MindScope<span>.</span></a>
+    <div class="topbar-meta">
+      <span class="status"><i></i> Lokální prototyp</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">PERSONAL INSIGHT</p>
+        <h1>Poznej své digitální<br><span>zvyklosti.</span></h1>
+        <p class="subtitle">Přehled témat a obsahu, kterému věnuješ pozornost.</p>
+
+        <div class="actions">
+          <button id="loadDemo" class="primary">Načíst ukázková data</button>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+      </div>
+
+      <aside class="card hero-panel">
+        <p class="eyebrow">PŘEHLED</p>
+        <ul class="mini-list" id="heroList"></ul>
+      </aside>
+    </section>
+
+    <section class="card import-card" aria-labelledby="import-heading">
+      <div class="card-header-row">
+        <div>
+          <p class="eyebrow">IMPORT</p>
+          <h2 id="import-heading">Vlastní Instagram export</h2>
+        </div>
+      </div>
+
+      <form id="instagramImportForm" class="import-form">
+        <label class="file-picker" for="instagramFile">
+          <input id="instagramFile" name="instagramFile" type="file" accept=".json,application/json" />
+          <span id="filePickerLabel">Vyber soubor JSON</span>
+        </label>
+
+        <div id="selectedFileInfo" class="selected-file-info" aria-live="polite">
+          Žádný soubor zatím nevybrán.
+        </div>
+
+        <div id="importPreview" class="import-preview hidden" aria-live="polite">
+          <p class="muted">Zatím není zkontrolován žádný export.</p>
+        </div>
+
+        <label class="consent" for="consentCheckbox">
+          <input id="consentCheckbox" type="checkbox" />
+          <span>Rozumím a souhlasím s tím, že importuji pouze data, která jsem poskytl/a dobrovolně sám/a.</span>
+        </label>
+
+        <div class="import-actions">
+          <button type="button" id="previewImport" class="secondary">Zkontrolovat export</button>
+          <button type="button" id="submitInstagramImport" class="secondary">Načíst export</button>
+          <button type="button" id="clearImports" class="ghost">Vymazat vložená data</button>
+        </div>
+      </form>
+
+      <div id="lastImportSummary" class="last-import-summary muted">
+        Poslední import: zatím žádný.
+      </div>
+
+      <div class="import-history-box">
+        <p class="eyebrow">HISTORIE</p>
+        <div id="importHistory" class="history-list">
+          <p class="muted">Zatím nebyl proveden žádný import.</p>
+        </div>
+      </div>
+
+      <p id="importMessage" class="import-message" aria-live="polite">
+        Import zatím není odeslán na server. Tato část slouží pouze pro kontrolu a validaci formátu exportu.
+      </p>
+    </section>
+
+    <section class="stats">
+      <article class="card stat-card">
+        <p class="muted">Analyzované položky</p>
+        <strong id="totalPosts">—</strong>
+      </article>
+      <article class="card stat-card">
+        <p class="muted">Rozpoznaná témata</p>
+        <strong id="totalTopics">—</strong>
+      </article>
+      <article class="card stat-card stat-card-wide">
+        <p class="muted">30denní fokus</p>
+        <strong id="recentWindowFocus">—</strong>
+      </article>
+    </section>
+
+    <section class="card attention-section hidden" id="attentionSection" aria-labelledby="attention-heading">
+      <div class="card-header-row">
+        <div>
+          <p class="eyebrow">POZORNOST</p>
+          <h2 id="attention-heading">Kam jde tvůj čas</h2>
+        </div>
+        <div class="seg" role="group" aria-label="Období">
+          <button type="button" data-days="" class="seg-btn active">Vše</button>
+          <button type="button" data-days="30" class="seg-btn">30 dní</button>
+          <button type="button" data-days="7" class="seg-btn">7 dní</button>
+        </div>
+      </div>
+
+      <div id="attentionStats" class="attention-stats"></div>
+
+      <div class="attention-grid">
+        <div class="attention-block">
+          <h3>Témata podle času</h3>
+          <div id="topicTimeChart" class="chart"></div>
+        </div>
+        <div class="attention-block">
+          <h3>Kdy scrolluješ</h3>
+          <div id="hourChart" class="chart"></div>
+        </div>
+        <div class="attention-block">
+          <h3>Tvůrci s nejvíce času</h3>
+          <ol id="creatorList" class="rank-list"></ol>
+        </div>
+        <div class="attention-block">
+          <h3>Časté hashtagy</h3>
+          <div id="hashtagList" class="tag-cloud"></div>
+        </div>
+      </div>
+
+      <div class="attention-block">
+        <h3>Vývoj po týdnech</h3>
+        <div id="weeklyChart"></div>
+      </div>
+
+      <div class="fact-split">
+        <div>
+          <p class="eyebrow">NAMĚŘENO</p>
+          <div id="factCards" class="insight-grid"></div>
+        </div>
+        <div>
+          <p class="eyebrow">VÝKLAD (ODHAD)</p>
+          <div id="interpretationCards" class="insight-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart-grid">
+      <article class="card chart-card">
+        <div class="card-heading">
+          <div><p class="eyebrow">OBSAH</p><h2>Tematické oblasti</h2></div>
+        </div>
+        <div id="topicsChart" class="chart"></div>
+      </article>
+
+      <article class="card trend-card">
+        <div class="card-heading">
+          <div><p class="eyebrow">TÉMATA</p><h2>Posledních 30 dní</h2></div>
+        </div>
+        <div id="trendChart" class="trend-chart"></div>
+      </article>
+
+      <article class="card activity-card">
+        <p class="eyebrow">AKTIVITA</p>
+        <h2>Nedávno analyzovaný obsah</h2>
+
+        <div class="filter-bar">
+          <select id="topicFilter" class="filter-select">
+            <option value="">Všechna témata</option>
+          </select>
+
+          <select id="mediaFilter" class="filter-select">
+            <option value="">Všechna média</option>
+            <option value="image">Image</option>
+            <option value="video">Video</option>
+            <option value="carousel">Carousel</option>
+          </select>
+        </div>
+
+        <div id="activityList" class="activity-list">
+          <p class="muted">Zatím tu nejsou žádná data.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="card insight-section">
+      <div class="card-header-row">
+        <div>
+          <p class="eyebrow">INSIGHTY</p>
+          <h2>Co v posledních 30 dnech zaujalo nejvíc</h2>
+        </div>
+      </div>
+      <div id="insightCards" class="insight-grid"></div>
+    </section>
+
+    <section class="notice">
+      <strong>Co tato čísla znamenají?</strong>
+      <p id="noticeText">Četnost tématu sama o sobě neprokazuje osobnostní rys, emoci ani psychický stav. Témata zatím určují klíčová slova a hashtagy, takže se mohou mýlit. Interpretace jsou jen podnět k vlastní reflexi.</p>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button type="button" class="modal-close" aria-label="Zavřít detail">×</button>
+      <p class="eyebrow">DETAIL</p>
+      <h3 id="detailTitle">Položka</h3>
+      <div id="detailContent" class="detail-content"></div>
+    </div>
+  </div>
+
+  <footer>MindScope · Fáze 1 · Lokální vývojový prototyp</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
