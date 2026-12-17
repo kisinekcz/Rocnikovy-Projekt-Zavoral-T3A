@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Osobní data - NIKDY do repozitáře
+mindscope.db
+instagram_history*.json
+screenshots/
+*.zip
+!docs/sample-data/sample_export.json
+
+# Android
+local.properties
+.gradle/
+build/
+.idea/
