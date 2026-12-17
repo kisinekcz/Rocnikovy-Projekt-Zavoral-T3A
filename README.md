@@ -101,7 +101,6 @@ Projekt zpracovávám sám.
 3. Možnost ručně opravit téma u záznamu (ruční označení má vždy přednost).
 4. Zobrazení screenshotů v dashboardu.
 5. Dokončit dokumentaci a natočit **video** (cca 10 min) o tom, jak vše funguje.
-6. Zkusit odevzdat finální podobu do 15. 1.
 
 ## 6. Poděkování a použití AI
 Na projektu jsem pracoval sám. Při práci mi pomáhaly **AI nástroje: Claude (Anthropic), Google Gemini a ChatGPT (OpenAI)**. Kód jsem psal a upravoval v Android Studiu a v editoru Cursor, dokumentace a verze jsou na GitHubu.
@@ -109,7 +108,7 @@ Na projektu jsem pracoval sám. Při práci mi pomáhaly **AI nástroje: Claude 
 **S čím pomáhaly:**
 - **Google Gemini:** vytvoření původní verze mobilní aplikace InstagramAnalyzer. Programovací jazyk Kotlin neovládám, proto jsem ji nechal napsat AI.
 - **Claude:** oprava mobilní aplikace (problémy popsané v [docs/PROBLEMY-A-RESENI.md](docs/PROBLEMY-A-RESENI.md)), její nový design a logo a dokončení funkcí. Dále drobné opravy webu a několik nových funkcí (čtení nových polí z exportu, slučování importů, statistiky pozornosti, testy, rozdělení kódu na moduly) a sestavení této dokumentace.
-- **ChatGPT (OpenAI):** dílčí pomoc při práci na projektu.
+- **ChatGPT (OpenAI):** pomohl mi naplánovat kde začít a jednotlivé kroky když jsem nevěděl co dál.
 
 **Moje práce:**
 - **Webový dashboard MindScope:** původní verzi jsem celou vytvořil já (databáze, import, témata, grafy, rozhraní).
