@@ -1,7 +1,5 @@
 # Citace a doporučená literatura
 
-> Před odevzdáním zkontroluj odkazy a datum citování. Citace jsem psal ve stylu podle zadání (ČSN ISO 690), případně je přegeneruj na [citace.com](https://www.citace.com/). Datum `[cit. ...]` musí odpovídat dni, kdy jsi stránku opravdu otevřel/a.
-
 ## Použité nástroje
 (1) GOOGLE LLC. Android Developers: AccessibilityService. Online. © 2026. Dostupné z: https://developer.android.com/reference/android/accessibilityservice/AccessibilityService. [cit. 2026-12-17].
 
